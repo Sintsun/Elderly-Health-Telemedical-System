@@ -108,19 +108,19 @@ int countbp=0;
 #include "WiFiEsp.h"
 #include "ThingSpeak.h"
 #define ESP_BAUDRATE 115200
-char ssid[] = "Linksys00371";  // your network SSID (name)
-char pass[] = "jbx83c937s";    // your network password
+char ssid[] = "YOUR_WIFI_NAME";  // your network SSID (name)
+char pass[] = "YOUR_WIFI_PASSWORD";    // your network password
 
 int status = WL_IDLE_STATUS;  // the Wifi radio's status
 
 
 unsigned long myChannelNumber_Patient1 = "1933848";
-const char *myWriteAPIKey_Patient1 = "1PJ4RXNDB6UAT3KV";
-const char *myReadAPIKey_Patient1 = "EU3XU2BAN6P0ZMCE";
+const char *myWriteAPIKey_Patient1 = "YOUR_PATIENT1_WRITE_API_KEY";
+const char *myReadAPIKey_Patient1 = "YOUR_PATIENT1_READ_API_KEY";
 
 unsigned long myChannelNumber_Patient2 = "1912416";
-const char *myWriteAPIKey_Patient2 = "69USWDE5VY69SBL7";
-const char *myReadAPIKey_Patient2 = "P3PODNET8SU9A1CU";
+const char *myWriteAPIKey_Patient2 = "YOUR_PATIENT2_WRITE_API_KEY";
+const char *myReadAPIKey_Patient2 = "YOUR_PATIENT2_READ_API_KEY";
 
  int bshow ;
     float fshow ;
@@ -797,8 +797,8 @@ void CloudReading(int x) {
     display.print("Reading data         from the cloud");
        display.display();
        
-    String time = ThingSpeak.readCreatedAt(1933848, "EU3XU2BAN6P0ZMCE");
-    int stat = ThingSpeak.readMultipleFields(1933848, "EU3XU2BAN6P0ZMCE");
+    String time = ThingSpeak.readCreatedAt(1933848, "YOUR_PATIENT1_READ_API_KEY");
+    int stat = ThingSpeak.readMultipleFields(1933848, "YOUR_PATIENT1_READ_API_KEY");
 
     if (stat == 200) { Serial.println("Connected cloud Success."); }
     else {
@@ -806,10 +806,10 @@ void CloudReading(int x) {
       Serial.println("Problem updating channel. HTTP error code " + String(stat));
     }
 
-    bshow = ThingSpeak.readIntField(1933848, 1, "EU3XU2BAN6P0ZMCE");
-    fshow = ThingSpeak.readFloatField(1933848, 2, "EU3XU2BAN6P0ZMCE");
-    tpshow = ThingSpeak.readFloatField(1933848, 3, "EU3XU2BAN6P0ZMCE");
-    bpshow = ThingSpeak.readFloatField(1933848, 4, "EU3XU2BAN6P0ZMCE"); 
+    bshow = ThingSpeak.readIntField(1933848, 1, "YOUR_PATIENT1_READ_API_KEY");
+    fshow = ThingSpeak.readFloatField(1933848, 2, "YOUR_PATIENT1_READ_API_KEY");
+    tpshow = ThingSpeak.readFloatField(1933848, 3, "YOUR_PATIENT1_READ_API_KEY");
+    bpshow = ThingSpeak.readFloatField(1933848, 4, "YOUR_PATIENT1_READ_API_KEY"); 
  str1 = String( bshow );
                 str1 = "B" + str1;
                
@@ -839,8 +839,8 @@ str4 = String(bpshow );
      display.setCursor(0, 40);  // Start at top-left corner
     display.print("Reading data         from the cloud");
        display.display();
-    String time = ThingSpeak.readCreatedAt(1912416, "1IUNF1NYU6HET31H");
-    int stat = ThingSpeak.readMultipleFields(1912416, "1IUNF1NYU6HET31H");
+    String time = ThingSpeak.readCreatedAt(1912416, "YOUR_PATIENT2_READ_API_KEY");
+    int stat = ThingSpeak.readMultipleFields(1912416, "YOUR_PATIENT2_READ_API_KEY");
 
 
     if (stat == 200) {
@@ -850,10 +850,10 @@ str4 = String(bpshow );
       Serial.println("Problem updating channel. HTTP error code " + String(stat));
     }
 
-  bshow = ThingSpeak.readIntField(1912416, 1, "1IUNF1NYU6HET31H");
-     fshow = ThingSpeak.readFloatField(1912416, 2, "1IUNF1NYU6HET31H");
-   tpshow = ThingSpeak.readFloatField(1912416, 3, "1IUNF1NYU6HET31H");
-    bpshow = ThingSpeak.readFloatField(1912416, 4, "1IUNF1NYU6HET31H");
+  bshow = ThingSpeak.readIntField(1912416, 1, "YOUR_PATIENT2_READ_API_KEY");
+     fshow = ThingSpeak.readFloatField(1912416, 2, "YOUR_PATIENT2_READ_API_KEY");
+   tpshow = ThingSpeak.readFloatField(1912416, 3, "YOUR_PATIENT2_READ_API_KEY");
+    bpshow = ThingSpeak.readFloatField(1912416, 4, "YOUR_PATIENT2_READ_API_KEY");
       str1 = String( bshow );
                 str1 = "B" + str1;
                
@@ -957,7 +957,7 @@ display.clearDisplay();
 
     MySQL_Connection conn((Client *)&client);
     IPAddress server_addr(172, 0, 0, 1);
-    if (conn.connect(server_addr, 3306, "root", "")) { Serial.println("sql good"); }
+    if (conn.connect(server_addr, 3306, "YOUR_DB_USER", "YOUR_DB_PASSWORD")) { Serial.println("sql good"); }
     // 顯示卡片內容
    
     dump_byte_array(mfrc522.uid.uidByte, mfrc522.uid.size);  
