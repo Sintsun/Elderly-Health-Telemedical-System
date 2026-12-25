@@ -38,6 +38,10 @@ An Arduino health station for elderly users. It measures heart rate, blood oxyge
 
 ## How it works
 
+![A user taps a card and picks a test on the health station. Readings go to the OLED screen and to the ThingSpeak cloud, where a doctor can open them. The e-paper screen shows the last saved record](images/concept-overview.svg)
+
+*The idea in one picture. Uploads only happen for the two registered cards.*
+
 The Arduino Mega 2560 does almost everything: it reads the sensors, runs the menu, reads cards and talks to the cloud through an ESP8266 Wi-Fi module. The Arduino Micro only receives the last record over a serial line and draws it on the e-paper display.
 
 ```mermaid
@@ -209,6 +213,8 @@ git clone https://github.com/Sintsun/Elderly-Health-Telemedical-System.git
 
 Then change these values in `Arduino mege 2560/ProjectWithUI/ProjectWithUI.ino`. Use your own network, channels, keys and cards, and do not commit them to a public repository.
 
+The Wi-Fi, API key and MySQL values are placeholders that start with `YOUR_`, so you can find them with a search.
+
 | Setting | What to enter |
 | --- | --- |
 | `ssid`, `pass` | Your Wi-Fi name and password |
@@ -253,6 +259,10 @@ To test one sensor at a time, upload the small sketch for that sensor first. The
 The sketch reads A2 and draws each value on the OLED, moving one pixel to the right each time and clearing the screen after 128 pixels. A beat starts when the value goes above 550 and ends when it falls below 500. The BPM is 60000 divided by the milliseconds between two beat starts. Only values above 60 are stored for upload.
 
 ### SpO2
+
+![Three steps: red and infrared light shine into a finger, the size of the pulse in each signal gives R, and a curve turns R into an SpO2 value](images/spo2-principle.svg)
+
+*How the SpO2 value is made. The 1% and 2% are example numbers; the curve is the formula used in the sketch.*
 
 ```mermaid
 flowchart TD
